@@ -1,10 +1,7 @@
-name: Compilar Plugin
+name: Compilar plugin
 
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -18,16 +15,15 @@ jobs:
       - name: Configurar Java 25
         uses: actions/setup-java@v4
         with:
+          distribution: temurin
           java-version: '25'
-          distribution: 'temurin'
           cache: maven
 
-      - name: Compilar plugin
+      - name: Compilar ServidorCore
         run: mvn -B clean package
 
-      - name: Exportar arquivo JAR
+      - name: Disponibilizar JAR
         uses: actions/upload-artifact@v4
         with:
           name: ServidorCore
-          path: target/*.jar
-          if-no-files-found: error
+          path: target/ServidorCore-*.jar
